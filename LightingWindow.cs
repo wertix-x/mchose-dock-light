@@ -23,7 +23,7 @@ internal sealed class LightingWindow : Form
     private readonly Label automatic = new Label { AutoSize = true, MaximumSize = new Size(420, 0) };
     private readonly Label status = new Label { AutoSize = true, MaximumSize = new Size(420, 0) };
     private readonly Label battery = new Label { AutoSize = true, MaximumSize = new Size(420, 0) };
-    private readonly Timer timer = new Timer { Interval = 15000 };
+    private readonly Timer timer = new Timer { Interval = MouseBattery.PollIntervalMs };
     private LightingSettings active;
     private bool busy;
     private Color color;

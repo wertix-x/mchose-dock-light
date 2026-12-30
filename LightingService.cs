@@ -65,7 +65,7 @@ internal sealed class LightingService
                             attempts++;
 
                         resetPause = false;
-                        delay = startup && attempts < 15 ? 2000 : 15000;
+                        delay = startup ? (attempts < 15 ? 2000 : 15000) : MouseBattery.PollIntervalMs;
                     }
                 }
 

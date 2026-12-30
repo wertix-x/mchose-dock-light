@@ -7,6 +7,7 @@ using Microsoft.Win32.SafeHandles;
 
 internal static class MouseBattery
 {
+    internal const int PollIntervalMs = 60000;
     private const byte ReportId = 0x11;
     private const byte ReadStatus = 0xF9; // 0x06 with the protocol's byte inversion.
     private static readonly string[] DeviceIds = { "vid_3837&pid_4150", "vid_3837&pid_1001", "vid_5253&pid_1020" };
