@@ -172,9 +172,11 @@ internal sealed class Dock : IDisposable
         throw new IOException("The dock did not return its lighting state.");
     }
 
-    internal Lighting Set(LightingSettings settings)
+    internal Lighting Set(LightingSettings settings, bool keepCurrentColor = false)
     {
         Lighting lighting = Read();
+        if (keepCurrentColor && lighting.Enabled)
+            return lighting;
         if (settings == null ? !lighting.Enabled : lighting.Matches(settings))
             return lighting;
 

@@ -186,7 +186,7 @@ internal sealed class LightingWindow : Form
             int? level = await Task.Run(() =>
             {
                 int? percent = MouseBattery.ReadPercent();
-                if (!serviceRunning)
+                if (!serviceRunning && percent.HasValue)
                 {
                     MagDock.WithAccess(dock =>
                     {
@@ -198,7 +198,7 @@ internal sealed class LightingWindow : Form
                 return percent;
             });
             battery.Text = level.HasValue ? "Заряд мыши: " + level.Value + "%" :
-                "Заряд недоступен. Используется сохранённый цвет.";
+                "Заряд недоступен. Цвет не меняется до следующего показания.";
         }
         catch (Exception error)
         {

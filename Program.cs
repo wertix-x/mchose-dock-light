@@ -58,7 +58,8 @@ internal static class Program
         return Dock.WithAccess(dock =>
         {
             LightingSettings.Pause(settings == null);
-            return dock.Set(settings == null ? null : settings.ForLevel(charge));
+            return dock.Set(settings == null ? null : settings.ForLevel(charge),
+                keepCurrentColor: settings != null && settings.ByBattery && !charge.HasValue);
         });
     }
 
@@ -82,7 +83,10 @@ internal static class Program
                     var current = LightingSettings.Load(forService: true);
                     if (LightingSettings.IsPaused() || (!startup && !current.ByBattery))
                         return null;
-                    return dock.Set(current.ForLevel(level));
+                    bool unavailable = current.ByBattery && !level.HasValue;
+                    if (!startup && unavailable)
+                        return null;
+                    return dock.Set(current.ForLevel(level), keepCurrentColor: unavailable);
                 });
             }
             return true;
