@@ -1,6 +1,6 @@
 # MCHOSE Dock Light
 
-Утилита для управления подсветкой док-станции MCHOSE K7 Ultra в Windows. Обращается к доку по USB HID. Открывать M HUB или браузер для работы не нужно.
+Неофициальная утилита для управления подсветкой док-станции MCHOSE K7 Ultra в Windows. Обращается к доку по USB HID. Открывать M HUB или браузер для работы не нужно.
 
 ## Как пользоваться
 
@@ -27,3 +27,5 @@
 Нужны Windows PowerShell 5.1 и .NET Framework 4.8. Запустите `Build.ps1` в PowerShell. Файл `MchoseDockLight.exe` и архив для распространения появятся в `dist`.
 
 Справочные материалы по протоколам: [OpenMouse — MagDock](https://cdn.jsdelivr.net/npm/@openmouse/protocol@0.92.0/dist/mchose/dock.js), [mchose-linux — HID-протокол](https://github.com/alexfrih/mchose-linux/blob/main/PROTOCOL.md).
+
+Лицензия: [MIT](LICENSE).

@@ -15,7 +15,7 @@ $sources = @(Get-ChildItem -LiteralPath $PSScriptRoot -Filter '*.cs' -File | For
 if ($LASTEXITCODE -ne 0) { throw 'Compilation failed.' }
 
 $package = @($exe)
-foreach ($file in 'Setup.ps1', 'Install.cmd', 'Uninstall.cmd', 'README.md') {
+foreach ($file in 'Setup.ps1', 'Install.cmd', 'Uninstall.cmd', 'README.md', 'LICENSE') {
     $target = Join-Path $output $file
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $file) -Destination $target -Force
     $package += $target
