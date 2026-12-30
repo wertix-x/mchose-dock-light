@@ -59,6 +59,19 @@ internal sealed class LightingWindow : Form
         content.Controls.Add(Row(install, disable));
         content.Controls.Add(automatic);
         content.Controls.Add(status);
+        var github = new LinkLabel { AutoSize = true, Text = "GitHub автора: wertix-x", Margin = new Padding(3, 10, 3, 0) };
+        github.LinkClicked += delegate
+        {
+            try
+            {
+                Process.Start(new ProcessStartInfo("https://github.com/wertix-x") { UseShellExecute = true });
+            }
+            catch (Win32Exception error)
+            {
+                status.Text = "Не удалось открыть GitHub: " + error.Message;
+            }
+        };
+        content.Controls.Add(github);
         AcceptButton = apply;
 
         var saved = LightingSettings.Load();
